@@ -1,0 +1,146 @@
+.user-page {
+  padding: 48px 0 96px;
+}
+
+.user-page .my-page-frame {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
+  align-items: start;
+}
+
+.user-page .menu-name {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.user-page .member-media-frame {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.user-page .mb-image {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--mist);
+}
+
+.user-page .media-change-box span {
+  font-weight: 600;
+}
+
+.user-page .media-change-box p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+}
+
+.user-page .up-del-box .MuiButton-root {
+  background: var(--mist);
+}
+
+.user-page .input-frame {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.user-page .long-input,
+.user-page .short-input {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-page .spec-label {
+  font-weight: 600;
+}
+
+.user-page .spec-input,
+.user-page .spec-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #8fab98;
+  border-radius: 10px;
+  font: inherit;
+  color: inherit;
+}
+
+.user-page .spec-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.user-page .save-box .MuiButton-root {
+  height: 50px;
+  padding: 0 36px;
+  font-size: 17px;
+}
+
+.user-page .order-info-box {
+  padding: 28px 24px;
+  border-radius: 16px;
+  background: var(--sky);
+}
+
+.user-page .order-user-img {
+  position: relative;
+}
+
+.user-page .order-user-avatar {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+}
+
+.user-page .order-user-icon-box {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.user-page .order-user-icon-box img {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+.user-page .order-user-name {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.user-page .order-user-prof {
+  color: var(--muted);
+}
+
+.user-page .user-desc {
+  margin: 20px 0 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .user-page .my-page-frame {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .user-page .input-frame {
+    flex-direction: column;
+  }
+}

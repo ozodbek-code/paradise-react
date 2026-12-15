@@ -1,0 +1,33 @@
+:root {
+  --leaf: #1e4d3b;
+  --ink: #16372b;
+  --muted: #4b6358;
+  --moss: #4f8f62;
+  --mist: #e6f0e4;
+  --sky: #cfe3f5;
+  --petal: #fbe3ea;
+  --peony: #c42f63;
+  --marigold: #f5b324;
+  --line: #d5e2d6;
+  --display: "Bricolage Grotesque Variable", sans-serif;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--peony);
+  outline-offset: 2px;
+}

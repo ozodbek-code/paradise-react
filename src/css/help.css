@@ -1,0 +1,52 @@
+.help-page {
+  padding: 48px 0 96px;
+}
+
+.help-page .help-container {
+  max-width: 860px;
+  height: auto;
+}
+
+.help-page .MuiTabPanel-root {
+  padding: 32px 0;
+}
+
+.help-page .rules-frame p {
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.help-page .MuiAccordion-root {
+  box-shadow: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.help-page .MuiAccordionSummary-root {
+  padding: 8px 0;
+}
+
+.help-page .MuiAccordionSummary-root .MuiTypography-root {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.help-page .MuiAccordionDetails-root {
+  padding: 0 0 20px;
+}
+
+.help-page .contact-box {
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.help-page .contact-box h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 32px;
+}
+
+.help-page .contact-box p {
+  margin: 0;
+}

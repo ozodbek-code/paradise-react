@@ -1,0 +1,8 @@
+{
+  "name": "Paradise",
+  "short_name": "Paradise",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1E4D3B",
+  "background_color": "#ffffff"
+}

@@ -1,0 +1,73 @@
+/* Shared by every page */
+.category-title {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.no-data {
+  width: 100%;
+  padding: 40px 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.brand-logo img {
+  width: 34px;
+  height: 34px;
+}
+
+/* Login and signup */
+.auth-modal.MuiStack-root {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  flex-direction: row;
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: #fff;
+  border-radius: 20px;
+  outline: none;
+}
+
+.auth-modal .auth-img {
+  width: 46%;
+  object-fit: cover;
+}
+
+.auth-modal .auth-form {
+  flex: 1;
+  justify-content: center;
+  gap: 18px;
+  padding: 48px 40px;
+}
+
+.auth-modal h2 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .auth-modal .auth-img {
+    display: none;
+  }
+  .auth-modal .auth-form {
+    padding: 32px 24px;
+  }
+}

@@ -1,0 +1,246 @@
+.home-navbar,
+.other-navbar {
+  width: 100%;
+  background-color: var(--sky);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  overflow: hidden;
+}
+
+.home-navbar {
+  position: relative;
+  min-height: min(760px, 100vh);
+}
+
+/* The flower bed grows once when the page opens */
+.home-navbar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 600px;
+  background: url("/public/img/banner.svg") right bottom / auto 100% no-repeat;
+  animation: grow 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+@keyframes grow {
+  from {
+    transform: translateY(70%);
+  }
+}
+
+.other-navbar {
+  height: 240px;
+  background-image: url("/public/img/banner-small.svg");
+  background-size: auto 150px;
+}
+
+.navbar-container.MuiContainer-root {
+  position: relative;
+  z-index: 1;
+  height: auto;
+  padding-top: 28px;
+}
+
+.navbar-container .menu {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.navbar-container .menu a {
+  text-decoration: none;
+  color: var(--leaf);
+}
+
+.navbar-container .links {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.navbar-container .hover-line a {
+  padding: 6px 0;
+  border-bottom: 3px solid transparent;
+}
+
+.navbar-container .hover-line a:hover {
+  border-color: var(--marigold);
+}
+
+.navbar-container .hover-line a.underline {
+  border-color: var(--peony);
+}
+
+.navbar-container .MuiBadge-badge {
+  background: var(--peony);
+  color: #fff;
+}
+
+.navbar-container .user-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  cursor: pointer;
+}
+
+.home-navbar .header-frame {
+  margin-top: clamp(40px, 7vh, 84px);
+}
+
+.home-navbar .head-main-txt {
+  max-width: 11ch;
+  font-family: var(--display);
+  font-size: clamp(46px, 6.6vw, 92px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--leaf);
+}
+
+.home-navbar .well-txt {
+  margin-top: 22px;
+  max-width: 30ch;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.home-navbar .signup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.home-navbar .signup .MuiButton-root {
+  height: 54px;
+  padding: 0 28px;
+  font-size: 17px;
+}
+
+.home-navbar .signup .MuiButton-outlined {
+  background: #fff;
+  border-color: var(--leaf);
+}
+
+/* Basket */
+.basket-frame {
+  width: min(400px, calc(100vw - 48px));
+  padding: 8px 20px 12px;
+}
+
+.basket-frame .all-check-box {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.basket-frame .all-check-box .MuiStack-root {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.basket-frame .orders-wrapper {
+  max-height: 330px;
+  overflow-y: auto;
+}
+
+.basket-frame .basket-info-box {
+  display: grid;
+  grid-template-columns: auto 56px 1fr auto;
+  grid-template-areas: "del img name qty" "del img price qty";
+  column-gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.basket-frame .cancel-btn {
+  grid-area: del;
+}
+
+.basket-frame .product-img {
+  grid-area: img;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.basket-frame .product-name {
+  grid-area: name;
+  font-weight: 600;
+}
+
+.basket-frame .product-price {
+  grid-area: price;
+  margin: 0;
+  color: var(--muted);
+}
+
+.basket-frame .basket-info-box > .MuiBox-root {
+  grid-area: qty;
+  min-width: 0;
+}
+
+.basket-frame .col-2 button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--leaf);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.basket-frame .basket-order {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+}
+
+.basket-frame .price {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.basket-frame .price small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .navbar-container .links {
+    gap: 4px 18px;
+    font-size: 16px;
+  }
+  .home-navbar {
+    min-height: 700px;
+  }
+  .home-navbar::after {
+    height: 290px;
+  }
+  .other-navbar {
+    height: 250px;
+    background-size: auto 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-navbar::after {
+    animation: none;
+  }
+}

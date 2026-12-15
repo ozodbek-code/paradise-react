@@ -1,0 +1,48 @@
+.footer {
+  padding: 64px 0 28px;
+  background: var(--leaf);
+  color: #fff;
+}
+
+.footer .footer-main {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 40px 110px;
+}
+
+.footer .footer-brand {
+  flex: 1 1 280px;
+}
+
+.footer .foot-desc-txt {
+  margin-top: 12px;
+  max-width: 34ch;
+  line-height: 1.5;
+  color: #d3e5d6;
+}
+
+.footer .foot-category-title {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.footer .foot-category-link {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #d3e5d6;
+}
+
+.footer .foot-category-link a {
+  text-decoration: none;
+}
+
+.footer .foot-category-link a:hover {
+  text-decoration: underline;
+}
+
+.footer .copyright-txt {
+  margin-top: 56px;
+  font-size: 15px;
+  color: #a9c8b0;
+}
