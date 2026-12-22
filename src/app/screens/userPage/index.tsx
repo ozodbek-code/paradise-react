@@ -1,5 +1,9 @@
-import { Box, Container, Stack } from "@mui/material";
+import { useState } from "react";
+import { Box, Container, Stack, Tab, Tabs } from "@mui/material";
+import TabContext from "@mui/lab/TabContext";
+import TabPanel from "@mui/lab/TabPanel";
 import { Settings } from "./Settings";
+import { Favorites } from "./Favorites";
 import { useGlobals } from "../../hooks/useGlobals";
 import { Redirect } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -10,6 +14,7 @@ import "../../../css/userPage.css";
 export default function UserPage() {
   const { authMember } = useGlobals();
   const { t } = useTranslation();
+  const [tab, setTab] = useState<string>("details");
 
   if(!authMember) return <Redirect to="/" />;
   return (
@@ -17,12 +22,24 @@ export default function UserPage() {
       <Container>
         <Stack className={"my-page-frame"}>
           <Stack className={"my-page-left"}>
-            <Box display={"flex"} flexDirection={"column"}>
-              <Box className={"menu-name"}>{t("user.myDetails")}</Box>
-              <Box className={"menu-content"}>
-                <Settings />
+            <TabContext value={tab}>
+              <Box className={"user-tabs"}>
+                <Tabs
+                  value={tab}
+                  onChange={(e, value: string) => setTab(value)}
+                  aria-label={t("user.tabsLabel")}
+                >
+                  <Tab label={t("user.myDetails")} value={"details"} />
+                  <Tab label={t("favorites.tab")} value={"favorites"} />
+                </Tabs>
               </Box>
-            </Box>
+              <TabPanel value={"details"} className={"menu-content"}>
+                <Settings />
+              </TabPanel>
+              <TabPanel value={"favorites"} className={"menu-content"}>
+                <Favorites />
+              </TabPanel>
+            </TabContext>
           </Stack>
 
           <Stack className={"my-page-right"}>

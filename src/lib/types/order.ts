@@ -2,11 +2,22 @@ import { OrderStatus } from "../enums/order.enum";
 import { Product } from "./product";
 
 
+/** Prices are not sent: the backend reads them from the database */
 export interface OrderItemInput {
     itemQuantity: number;
-    itemPrice: number;
     productId: string;
-    orderId?: string;
+}
+
+export interface OrderInput {
+    items: OrderItemInput[];
+    /** Calendar day as "YYYY-MM-DD", from today to MAX_DELIVERY_DAYS ahead */
+    deliveryDate: string;
+    giftMessage?: string;
+}
+
+export interface OrderDetailsInput {
+    deliveryDate: string;
+    giftMessage?: string;
 }
 
 export interface OrderItem {
@@ -26,6 +37,9 @@ export interface Order {
     orderDelivery: number;
     orderStatus: OrderStatus;
     memberId: string;
+    /** Missing on orders placed before delivery dates existed */
+    deliveryDate?: string;
+    giftMessage?: string;
     createdAt: Date;
     updatedAt: Date;
     /** from aggregation */

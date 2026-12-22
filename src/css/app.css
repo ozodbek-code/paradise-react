@@ -71,3 +71,110 @@
     padding: 32px 24px;
   }
 }
+
+/* Favorite (heart) button */
+.fav-btn.MuiIconButton-root {
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color: var(--leaf);
+}
+
+.fav-btn.MuiIconButton-root:hover {
+  background: var(--petal);
+}
+
+.fav-btn.MuiIconButton-root[aria-pressed="true"] {
+  color: var(--peony);
+}
+
+/* over a product photo, top right */
+.fav-btn.fav-on-image {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+}
+
+/* Stock: "Only N left" and "Sold out" */
+.stock-note {
+  grid-column: 1 / -1;
+  justify-self: start;
+  align-self: start;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stock-note.low {
+  background: var(--petal);
+  color: var(--peony);
+}
+
+.stock-note.sold-out {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Product card used on the home page and in favorites */
+.card-wrap {
+  position: relative;
+}
+
+.card-wrap.sold-out .card-img {
+  opacity: 0.55;
+}
+
+/* Checkout dialog */
+.checkout-dialog .MuiDialogTitle-root {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.checkout-dialog .checkout-form {
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.checkout-dialog .checkout-summary {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--mist);
+}
+
+.checkout-dialog .checkout-summary h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.checkout-dialog .checkout-summary ul {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.checkout-dialog .checkout-summary li,
+.checkout-dialog .checkout-summary p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.checkout-dialog .checkout-summary li span:first-child {
+  overflow-wrap: anywhere;
+}
+
+.checkout-dialog .checkout-total {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.checkout-dialog .checkout-actions {
+  padding: 0 24px 20px;
+}

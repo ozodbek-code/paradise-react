@@ -14,6 +14,8 @@ class ProductService {
       let url = `${this.path}/product/all?order=${input.order}&page=${input.page}&limit=${input.limit}`;
       if (input.productCollection) url += `&productCollection=${input.productCollection}`;
       if (input.search) url += `&search=${encodeURIComponent(input.search)}`;
+      if (input.minPrice !== undefined) url += `&minPrice=${input.minPrice}`;
+      if (input.maxPrice !== undefined) url += `&maxPrice=${input.maxPrice}`;
 
       const result = await axios.get(url);
 

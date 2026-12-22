@@ -6,6 +6,7 @@ import { createSelector } from "@reduxjs/toolkit";
 import { retrievePausedOrders } from "./selector";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import OrderExtras from "./OrderExtras";
 import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
 import { Messages, serverApi } from "../../../lib/config";
@@ -117,6 +118,8 @@ export default function PausedOrders(props: PausedOrdersProps) {
                                     ); 
                                 })}
                             </Box>
+
+                            <OrderExtras order={order} />
 
                             <Box className={"total-price-box"}>
                                 <Box className={"box-total"}>

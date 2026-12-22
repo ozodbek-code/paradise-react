@@ -144,3 +144,79 @@
     flex-direction: column;
   }
 }
+
+/* Tabs: My details / Favorites */
+.user-page .user-tabs {
+  border-bottom: 1px solid var(--line);
+}
+
+.user-page .menu-content.MuiTabPanel-root {
+  padding: 8px 0 0;
+}
+
+/* Favorites, same cards as the home page */
+.user-page .favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 20px;
+  margin-top: 24px;
+}
+
+.user-page .favorites-grid .card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  align-content: start;
+  text-decoration: none;
+}
+
+.user-page .favorites-grid .card-img {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 10px;
+  background: var(--mist);
+}
+
+.user-page .favorites-grid .product-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.user-page .favorites-grid .card:hover .product-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.user-page .favorites-grid .price {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.user-page .favorites-grid .product-size,
+.user-page .favorites-grid .views {
+  color: var(--muted);
+}
+
+.user-page .favorites-grid .views {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.user-page .favorites-empty .no-data {
+  margin: 0;
+  padding: 32px 0 16px;
+}
+
+@media (max-width: 560px) {
+  .user-page .favorites-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 14px;
+  }
+}

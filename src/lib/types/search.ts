@@ -4,4 +4,6 @@ export interface CartItem {
     name: string;
     price: number;
     image: string;
+    /** productLeftCount when added; missing in baskets saved before stock control */
+    leftCount?: number;
 }

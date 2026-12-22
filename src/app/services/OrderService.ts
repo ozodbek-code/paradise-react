@@ -1,6 +1,6 @@
 import axios from "axios";
 import { serverApi } from "../../lib/config";
-import { Order, OrderInquiry, OrderItemInput, OrderUpdateInput } from "../../lib/types/order";
+import { Order, OrderDetailsInput, OrderInput, OrderInquiry, OrderUpdateInput } from "../../lib/types/order";
 import { CartItem } from "../../lib/types/search";
 
 class OrderService {
@@ -10,18 +10,22 @@ class OrderService {
     this.path = serverApi;
  }
 
- public async createOrder(input: CartItem[]): Promise<Order> {
+ public async createOrder(
+    input: CartItem[],
+    details: OrderDetailsInput
+ ): Promise<Order> {
     try {
-      const orderItems: OrderItemInput[] = input.map((cartItem: CartItem) => {
-      return {
-        itemQuantity: cartItem.quantity, 
-        itemPrice: cartItem.price,
-        productId: cartItem._id,
+      const orderInput: OrderInput = {
+        items: input.map((cartItem: CartItem) => ({
+          itemQuantity: cartItem.quantity,
+          productId: cartItem._id,
+        })),
+        deliveryDate: details.deliveryDate,
       };
-    });
+      if (details.giftMessage) orderInput.giftMessage = details.giftMessage;
 
     const url = `${this.path}/order/create`;
-    const result = await axios.post(url,  orderItems, {
+    const result = await axios.post(url, orderInput, {
         withCredentials: true
     });
 

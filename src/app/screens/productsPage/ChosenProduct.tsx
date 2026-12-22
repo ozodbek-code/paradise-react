@@ -21,7 +21,9 @@ import { Member } from "../../../lib/types/member";
 import ProductService from "../../services/ProductService";
 import MemberService from "../../services/MemberService";
 import { serverApi } from "../../../lib/config";
-import { getProductSize } from "../../../lib/product";
+import { getProductSize, isSoldOut, toCartItem } from "../../../lib/product";
+import FavoriteButton from "../../components/product/FavoriteButton";
+import StockNote from "../../components/product/StockNote";
 import { CartItem } from "../../../lib/types/search";
 
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -103,6 +105,7 @@ export default function ChosenProduct(props: ChosenProductProps ) {
           <Box className="info-box">
             <h1 className="product-name">{chosenProduct.productName}</h1>
             <span className="product-size">{getProductSize(chosenProduct)}</span>
+            <StockNote leftCount={chosenProduct.productLeftCount} className="stock-note-large" />
             <span className="shop-name">
               {t("products.soldBy", { name: shop?.memberNick ?? "Paradise" })}
               {shop?.memberPhone ? `, ${shop.memberPhone}` : ""}
@@ -129,17 +132,13 @@ export default function ChosenProduct(props: ChosenProductProps ) {
 
             <div className="button-box">
               <Button variant="contained"
+              disabled={isSoldOut(chosenProduct)}
               onClick={(e) => {
-                          onAdd({
-                            _id: chosenProduct._id,
-                            quantity: 1,
-                            name: chosenProduct.productName,
-                            price: chosenProduct.productPrice,
-                            image: chosenProduct.productImages[0]
-                          });
+                          onAdd(toCartItem(chosenProduct));
                           e.stopPropagation();
                         }}
               >{t("products.addToBasket")}</Button>
+              <FavoriteButton productId={chosenProduct._id} className="fav-inline" />
             </div>
           </Box>
         </Stack>

@@ -10,10 +10,14 @@ const useBasket = () => {
         const onAdd = (input: CartItem) => {
          const exist: any = cartItems.find(
            (item: CartItem) => item._id === input._id);
+         // never more than is left in stock (the newest count we know wins)
+         const leftCount = input.leftCount ?? exist?.leftCount;
+         if (leftCount !== undefined && (exist?.quantity ?? 0) >= leftCount) return;
+
          if (exist) {
            const cartUpdate = cartItems.map((item: CartItem) =>
              item._id === input._id
-               ? { ...exist, quantity: exist.quantity + 1 }
+               ? { ...exist, quantity: exist.quantity + 1, leftCount }
                : item
            );
            setCartItems(cartUpdate);

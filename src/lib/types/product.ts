@@ -26,4 +26,6 @@ export interface ProductInquiry {
   limit: number;
   productCollection?: ProductCollection;
   search?: string;
+  minPrice?: number;
+  maxPrice?: number;
 }

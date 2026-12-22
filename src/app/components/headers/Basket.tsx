@@ -13,7 +13,8 @@ import { Messages, serverApi } from "../../../lib/config";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { DELIVERY_COST, FREE_DELIVERY_FROM } from "../../../lib/data/shop";
 import { useGlobals } from "../../hooks/useGlobals";
-import OrderService from "../../services/OrderService";
+import { isAtStockLimit } from "../../../lib/product";
+import CheckoutDialog from "./CheckoutDialog";
 
 interface BasketProps {
   cartItems: CartItem[];
@@ -37,6 +38,7 @@ export default function Basket(props: BasketProps) {
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const [checkoutOpen, setCheckoutOpen] = React.useState<boolean>(false);
 
   /** HANDLERS **/
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -46,25 +48,22 @@ export default function Basket(props: BasketProps) {
     setAnchorEl(null);
   };
 
-  const proceedOrderHandler = async () => {
-     try {
-      handleClose();
-      if (!authMember) throw new Error(Messages.error2);
+  /** Order opens the checkout dialog; the order is sent from there */
+  const proceedOrderHandler = () => {
+    handleClose();
+    if (!authMember) {
+      sweetErrorHandling(new Error(Messages.error2)).then();
+      return;
+    }
+    setCheckoutOpen(true);
+  };
 
-     const order = new OrderService();
-      await order.createOrder(cartItems);
-
-      onDeleteAll();
-      
-
-      // Refresh Via Context
-      setOrderBuilder(new Date());
-      history.push("/orders");
-     }catch(err) {
-      console.log(err);
-      sweetErrorHandling(err).then();
-  }
-}
+  const orderPlacedHandler = () => {
+    onDeleteAll();
+    // Refresh Via Context
+    setOrderBuilder(new Date());
+    history.push("/orders");
+  };
 
   return (
     <Box className={"hover-line"}>
@@ -152,9 +151,10 @@ export default function Basket(props: BasketProps) {
                       aria-label={t("basket.removeOne")}>
                       -
                       </button>{" "}
-                    <button 
+                    <button
                      onClick={() => onAdd(item)}
                       className="add"
+                      disabled={isAtStockLimit(item)}
                       aria-label={t("basket.addOne")}>
                         +
                         </button>
@@ -186,6 +186,14 @@ export default function Basket(props: BasketProps) {
           
         </Stack>
       </Menu>
+      <CheckoutDialog
+        open={checkoutOpen}
+        onClose={() => setCheckoutOpen(false)}
+        cartItems={cartItems}
+        shippingCost={shippingCost}
+        totalPrice={totalPrice}
+        onPlaced={orderPlacedHandler}
+      />
     </Box>
   );
 }

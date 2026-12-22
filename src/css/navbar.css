@@ -239,6 +239,11 @@
   cursor: pointer;
 }
 
+.basket-frame .col-2 button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .basket-frame .basket-order {
   display: flex;
   justify-content: space-between;

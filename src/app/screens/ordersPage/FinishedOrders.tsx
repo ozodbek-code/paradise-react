@@ -4,6 +4,7 @@ import { createSelector } from "@reduxjs/toolkit";
 import { retrieveFinishedOrders } from "./selector";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import OrderExtras from "./OrderExtras";
 import { Order, OrderItem } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
@@ -51,6 +52,8 @@ export default function FinishedOrders() {
                 );
               })}
             </Box>
+
+            <OrderExtras order={order} />
 
             <Box className="total-price-box">
               <Box className="box-total">

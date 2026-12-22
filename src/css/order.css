@@ -171,3 +171,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Delivery date and gift message of an order */
+.order-page .order-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.order-page .order-extras p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+}
+
+.order-page .order-extras-label {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.order-page .gift-message {
+  font-style: italic;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

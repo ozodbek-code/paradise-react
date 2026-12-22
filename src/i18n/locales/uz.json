@@ -140,7 +140,9 @@
     "confirmPay": "Bu buyurtmani toʻlamoqchimisiz?",
     "confirmReceived": "Buyurtmangizni qabul qilib oldingizmi?",
     "noAddress": "Manzil hali kiritilmagan",
-    "avatarAlt": "Profil rasmi"
+    "avatarAlt": "Profil rasmi",
+    "deliveryDate": "Yetkazib berish sanasi",
+    "giftMessage": "Sovgʻa xabari"
   },
   "user": {
     "myDetails": "Mening maʼlumotlarim",
@@ -156,7 +158,8 @@
     "noAddressPlaceholder": "manzil kiritilmagan",
     "noDescriptionPlaceholder": "oʻzingiz haqingizda yozing",
     "save": "Saqlash",
-    "saved": "Saqlandi"
+    "saved": "Saqlandi",
+    "tabsLabel": "Profil boʻlimlari"
   },
   "memberType": {
     "USER": "Xaridor",
@@ -222,6 +225,54 @@
     "noMember": "Bunday foydalanuvchi topilmadi.",
     "blocked": "Hisobingiz bloklangan. Doʻkon bilan bogʻlaning.",
     "wrongPassword": "Parol notoʻgʻri. Qaytadan urinib koʻring.",
-    "notAuthenticated": "Avval hisobingizga kiring."
+    "notAuthenticated": "Avval hisobingizga kiring.",
+    "invalidDeliveryDate": "Yetkazib berish sanasini bugundan boshlab 30 kun ichida tanlang.",
+    "giftMessageTooLong": "Sovgʻa xabari 150 belgidan oshmasin.",
+    "notEnoughStock": "Afsuski, omborda yetarli mahsulot yoʻq.",
+    "notEnoughStockItem": "Afsuski, «{{name}}» omborda yetarli emas. Savatdagi miqdorni kamaytirib, qayta urinib koʻring."
+  },
+  "stock": {
+    "onlyLeft_one": "Faqat {{count}} ta qoldi",
+    "onlyLeft_other": "Faqat {{count}} ta qoldi",
+    "soldOut": "Sotilib ketgan"
+  },
+  "favorites": {
+    "add": "Sevimlilarga qoʻshish",
+    "remove": "Sevimlilardan olib tashlash",
+    "tab": "Sevimlilar",
+    "empty": "Hozircha sevimlilar yoʻq. Mahsulotni shu yerda saqlash uchun yurakchani bosing.",
+    "browse": "Mahsulotlarni koʻrish",
+    "loading": "Sevimlilar yuklanmoqda…"
+  },
+  "checkout": {
+    "title": "Buyurtmani rasmiylashtirish",
+    "deliveryDate": "Yetkazib berish sanasi",
+    "dateHint": "Sana: {{from}} – {{to}}",
+    "giftMessage": "Sovgʻa uchun xabar (ixtiyoriy)",
+    "giftPlaceholder": "Otkritka uchun bir necha iliq soʻz",
+    "charCount": "{{used}} / {{max}} belgi",
+    "items": "Mahsulotlaringiz",
+    "free": "Bepul",
+    "close": "Bekor qilish",
+    "placeOrder": "Buyurtma berish",
+    "placing": "Buyurtma berilmoqda…",
+    "errors": {
+      "dateRequired": "Yetkazib berish sanasini tanlang.",
+      "dateOutOfRange": "Sanani {{from}} – {{to}} oraligʻida tanlang.",
+      "giftTooLong": "Xabar {{max}} belgidan oshmasin."
+    }
+  },
+  "priceFilter": {
+    "label": "Narx boʻyicha filtr",
+    "under": "${{amount}} gacha",
+    "between": "${{min}} – ${{max}}",
+    "over": "${{amount}} dan yuqori",
+    "min": "Min $",
+    "max": "Maks $",
+    "clear": "Tozalash",
+    "clearLabel": "Narx filtrini tozalash",
+    "errorNegative": "0 yoki undan katta son kiriting",
+    "errorOrder": "Min maksdan katta",
+    "empty": "Bu narx oraligʻida mahsulot yoʻq. Boshqa oraliqni tanlang yoki filtrni tozalang."
   }
 }

@@ -140,7 +140,9 @@
     "confirmPay": "Are you sure you want to proceed with this order?",
     "confirmReceived": "Have you received your order?",
     "noAddress": "No address yet",
-    "avatarAlt": "User avatar"
+    "avatarAlt": "User avatar",
+    "deliveryDate": "Delivery date",
+    "giftMessage": "Gift message"
   },
   "user": {
     "myDetails": "My details",
@@ -156,7 +158,8 @@
     "noAddressPlaceholder": "no address",
     "noDescriptionPlaceholder": "no description",
     "save": "Save",
-    "saved": "Saved"
+    "saved": "Saved",
+    "tabsLabel": "My Page sections"
   },
   "memberType": {
     "USER": "Customer",
@@ -222,6 +225,54 @@
     "noMember": "No account with that username.",
     "blocked": "Your account is blocked. Please contact the shop.",
     "wrongPassword": "Wrong password. Please try again.",
-    "notAuthenticated": "Please log in first."
+    "notAuthenticated": "Please log in first.",
+    "invalidDeliveryDate": "Choose a delivery date between today and 30 days from now.",
+    "giftMessageTooLong": "The gift message can be at most 150 characters.",
+    "notEnoughStock": "Sorry, there is not enough stock for your order.",
+    "notEnoughStockItem": "Sorry, there is not enough {{name}} in stock. Lower the quantity in your basket and try again."
+  },
+  "stock": {
+    "onlyLeft_one": "Only {{count}} left",
+    "onlyLeft_other": "Only {{count}} left",
+    "soldOut": "Sold out"
+  },
+  "favorites": {
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "tab": "Favorites",
+    "empty": "You haven't saved any favorites yet. Tap the heart on a product to keep it here.",
+    "browse": "Browse products",
+    "loading": "Loading your favorites…"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "deliveryDate": "Delivery date",
+    "dateHint": "From {{from}} to {{to}}",
+    "giftMessage": "Gift message (optional)",
+    "giftPlaceholder": "A few words for the card",
+    "charCount": "{{used}} / {{max}} characters",
+    "items": "Your items",
+    "free": "Free",
+    "close": "Cancel",
+    "placeOrder": "Place order",
+    "placing": "Placing order…",
+    "errors": {
+      "dateRequired": "Choose a delivery date.",
+      "dateOutOfRange": "Choose a date from {{from}} to {{to}}.",
+      "giftTooLong": "Keep the message to {{max}} characters or fewer."
+    }
+  },
+  "priceFilter": {
+    "label": "Price filter",
+    "under": "Under ${{amount}}",
+    "between": "${{min}} to ${{max}}",
+    "over": "Over ${{amount}}",
+    "min": "Min $",
+    "max": "Max $",
+    "clear": "Clear",
+    "clearLabel": "Clear price filter",
+    "errorNegative": "Enter 0 or more",
+    "errorOrder": "Min is above max",
+    "empty": "No products in this price range. Try another range or clear the filter."
   }
 }

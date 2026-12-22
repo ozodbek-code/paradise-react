@@ -17,9 +17,39 @@ import { ProductCollection } from "../../../lib/enums/product.enam";
 import { serverApi } from "../../../lib/config";
 import { Link, useHistory, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { collections, getProductSize } from "../../../lib/product";
+import {
+  PriceRange,
+  collections,
+  getProductSize,
+  isSamePriceRange,
+  isSoldOut,
+  parsePrice,
+  toCartItem,
+} from "../../../lib/product";
+import FavoriteButton from "../../components/product/FavoriteButton";
+import StockNote from "../../components/product/StockNote";
+import PriceFilter from "./PriceFilter";
 import { shopInfo } from "../../../lib/data/shop";
 import { CartItem } from "../../../lib/types/search";
+
+/** Collection and price range from "?collection=&minPrice=&maxPrice=" */
+const readUrlFilter = (search: string) => {
+  const params = new URLSearchParams(search);
+  const collectionParam = params.get("collection");
+  let minPrice = parsePrice(params.get("minPrice"));
+  let maxPrice = parsePrice(params.get("maxPrice"));
+  // a swapped range in a hand-edited link still means something
+  if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
+    [minPrice, maxPrice] = [maxPrice, minPrice];
+  }
+  return {
+    productCollection:
+      collections.find((ele) => ele.value === collectionParam)?.value ??
+      ProductCollection.BOUQUET,
+    minPrice,
+    maxPrice,
+  };
+};
 
 /** REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -39,21 +69,48 @@ export default function Products(props:ProductsProps ) {
   const { setProducts } = actionDispatch(useDispatch());
   const { products } = useSelector(productsRetriever); 
   const location = useLocation();
-  const collectionParam = new URLSearchParams(location.search).get("collection");
-  const startCollection =
-    collections.find((ele) => ele.value === collectionParam)?.value ??
-    ProductCollection.BOUQUET;
+  const urlFilter = readUrlFilter(location.search);
   const [productSearch, setProductSearch] = useState<ProductInquiry> ({
         page: 1,
         limit: 8,
         order: "createdAt",
-        productCollection: startCollection,
+        productCollection: urlFilter.productCollection,
         search: "",
+        minPrice: urlFilter.minPrice,
+        maxPrice: urlFilter.maxPrice,
   });
-  
+
   const [searchText, setSearchText] = useState<string>("");
   const history = useHistory();
   const { t } = useTranslation();
+
+  /** Collection and price range live in the URL too, so a filtered page can be shared */
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const setParam = (name: string, value?: string | number) => {
+      if (value === undefined) params.delete(name);
+      else params.set(name, String(value));
+    };
+    setParam("collection", productSearch.productCollection);
+    setParam("minPrice", productSearch.minPrice);
+    setParam("maxPrice", productSearch.maxPrice);
+    const search = params.toString();
+    if (search !== location.search.replace(/^\?/, "")) {
+      history.replace({ pathname: location.pathname, search });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productSearch.productCollection, productSearch.minPrice, productSearch.maxPrice]);
+
+  /** ...and follow the URL when it changes from outside (back button, a pasted link) */
+  useEffect(() => {
+    setProductSearch((prev) =>
+      prev.productCollection === urlFilter.productCollection &&
+      isSamePriceRange(prev, urlFilter)
+        ? prev
+        : { ...prev, page: 1, ...urlFilter }
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.search]);
 
   useEffect(() => {
     const product = new ProductService();
@@ -73,6 +130,15 @@ export default function Products(props:ProductsProps ) {
   }, [searchText]);
 
   /** HANDLERS */
+
+const priceFilterHandler = (range: PriceRange) => {
+  setProductSearch((prev) => ({
+    ...prev,
+    page: 1,
+    minPrice: range.minPrice,
+    maxPrice: range.maxPrice,
+  }));
+};
 
 const searchCollectionHandler = (collection: ProductCollection) => {
   setProductSearch({ 
@@ -135,6 +201,10 @@ const chooseProductHandler = (id: string) => {
           </Stack>
 
           <Stack className={"products-filter-section"}>
+            <PriceFilter
+              value={{ minPrice: productSearch.minPrice, maxPrice: productSearch.maxPrice }}
+              onChange={priceFilterHandler}
+            />
             <Stack className={"products-filter-box"}>
               <Button
                 variant={"contained"}
@@ -193,8 +263,9 @@ const chooseProductHandler = (id: string) => {
               {products.length !== 0 ? (
                 products.map((product: Product) => {
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
+                  const soldOut = isSoldOut(product);
                   return (
-                    <Stack key={product._id} className={"product-card"} 
+                    <Stack key={product._id} className={`product-card${soldOut ? " sold-out" : ""}`} 
                     onClick={() => chooseProductHandler(product._id)}>
                       <Stack
                         className={"product-img"}
@@ -203,17 +274,13 @@ const chooseProductHandler = (id: string) => {
                         }}
                       >
                         <div className={"product-sale"}>{getProductSize(product)}</div>
+                        <FavoriteButton productId={product._id} className={"fav-on-image"} />
 
                         <Button className={"shop-btn"}
                         aria-label={t("products.addItemToBasket", { name: product.productName })}
+                        disabled={soldOut}
                         onClick={(e) => {
-                          onAdd({
-                            _id: product._id,
-                            quantity: 1,
-                            name: product.productName,
-                            price: product.productPrice,
-                            image: product.productImages[0]
-                          });
+                          onAdd(toCartItem(product));
                           e.stopPropagation();
                         }}
                         >
@@ -241,12 +308,17 @@ const chooseProductHandler = (id: string) => {
                           {product.productViews}
                           <RemoveRedEyeIcon sx={{ fontSize: 18 }} />
                         </span>
+                        <StockNote leftCount={product.productLeftCount} />
                       </Box>
                     </Stack>
                   );
                 })
               ) : (
-                <Box className={"no-data"}>{t("products.empty")}</Box>
+                <Box className={"no-data"}>
+                  {productSearch.minPrice !== undefined || productSearch.maxPrice !== undefined
+                    ? t("priceFilter.empty")
+                    : t("products.empty")}
+                </Box>
               )}
             </Stack>
           </Stack>

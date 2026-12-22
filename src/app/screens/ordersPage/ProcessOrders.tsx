@@ -2,11 +2,12 @@ import React from "react";
 import { Box, Stack } from "@mui/material";
 import Button from "@mui/material/Button";
 import TabPanel from "@mui/lab/TabPanel";
-import moment from "moment";
+import { formatDate } from "../../../lib/date";
 import { createSelector } from "@reduxjs/toolkit";
 import { retrieveProcessOrders } from "./selector";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import OrderExtras from "./OrderExtras";
 import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
 import { Messages, serverApi } from "../../../lib/config";
@@ -29,7 +30,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
   const { setValue } = props;
   const { authMember, setOrderBuilder } = useGlobals();
   const { processOrders } = useSelector(processOrdersRetriever);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   /** Handlers */
    const finishOrderHandler = async (e: T) => {
@@ -92,6 +93,8 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                                 })}
                             </Box>
 
+                            <OrderExtras order={order} />
+
                             <Box className={"total-price-box"}>
                                 <Box className={"box-total"}>
                                     <p>{t("orders.productPrice")}</p>
@@ -107,7 +110,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                                     <p>${order.orderTotal}</p>
                                 </Box>
                                 <p className={"data-compl"}>
-                                    {moment(order.updatedAt).format("YYYY-MM-DD HH:mm")}
+                                    {formatDate(order.updatedAt, i18n.language, { dateStyle: "medium", timeStyle: "short" })}
                                 </p>
                                 <Button
                                 value={order._id}
