@@ -3,7 +3,6 @@ export const shopInfo = {
   address: "Seoul, South Korea",
   phone: "+82 00 0000 0000",
   email: "hello@example.com",
-  hours: "Order online 24 hours",
   mapQuery: "Seoul, South Korea",
 };
 

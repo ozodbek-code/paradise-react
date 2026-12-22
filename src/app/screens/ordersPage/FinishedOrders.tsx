@@ -3,6 +3,7 @@ import TabPanel from "@mui/lab/TabPanel";
 import { createSelector } from "@reduxjs/toolkit";
 import { retrieveFinishedOrders } from "./selector";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { Order, OrderItem } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
@@ -15,6 +16,7 @@ const finishedOrdersRetriever = createSelector(
 
 export default function FinishedOrders() {
   const { finishedOrders } = useSelector(finishedOrdersRetriever);
+  const { t } = useTranslation();
 
   return (
     <TabPanel value="3">
@@ -52,13 +54,13 @@ export default function FinishedOrders() {
 
             <Box className="total-price-box">
               <Box className="box-total">
-                <p>Product price</p>
+                <p>{t("orders.productPrice")}</p>
                 <p>${order.orderTotal - order.orderDelivery}</p>
                 <img src="/icons/plus.svg" style={{ marginLeft: "20px" }} alt="+" />
-                <p>Delivery cost</p>
+                <p>{t("orders.deliveryCost")}</p>
                 <p>${order.orderDelivery}</p>
                 <img src="/icons/pause.svg" style={{ marginLeft: "20px" }} alt="=" />
-                <p>Total</p>
+                <p>{t("orders.total")}</p>
                 <p>${order.orderTotal}</p>
               </Box>
             </Box>
@@ -66,7 +68,7 @@ export default function FinishedOrders() {
         ))}
 
         {(!finishedOrders || finishedOrders.length === 0) && (
-          <Box className="no-data">No finished orders yet.</Box>
+          <Box className="no-data">{t("orders.emptyFinished")}</Box>
         )}
       </Stack>
     </TabPanel>

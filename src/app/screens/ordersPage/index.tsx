@@ -15,6 +15,7 @@ import { OrderStatus } from "../../../lib/enums/order.enum";
 import OrderService from "../../services/OrderService";
 import { useGlobals } from "../../hooks/useGlobals";
 import { Redirect } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import "../../../css/order.css";
 import { serverApi } from "../../../lib/config";
 import { MemberType } from "../../../lib/enums/member.enam";
@@ -32,6 +33,7 @@ export default function OrdersPage() {
     actionDispatch(useDispatch());
     const { orderBuilder, authMember } = useGlobals();
     const [value, setValue] = useState("1");
+    const { t } = useTranslation();
     const [orderInquiry] = useState<OrderInquiry>({
         page: 1,
         limit: 5,
@@ -76,12 +78,12 @@ export default function OrdersPage() {
                                 <Tabs
                                     value={value}
                                     onChange={handleChange}
-                                    aria-label="orders tabs"
+                                    aria-label={t("orders.tabsLabel")}
                                     className="table_list"
                                 >
-                                    <Tab label="To pay" value="1" />
-                                    <Tab label="On the way" value="2" />
-                                    <Tab label="Finished" value="3" />
+                                    <Tab label={t("orders.toPay")} value="1" />
+                                    <Tab label={t("orders.onTheWay")} value="2" />
+                                    <Tab label={t("orders.finished")} value="3" />
                                 </Tabs>
                             </Box>
                         </Box>
@@ -104,7 +106,7 @@ export default function OrdersPage() {
                                         ? `${serverApi}/${authMember.memberImage}`
                                         : "/icons/default-user.svg"}
                                     className="order-user-avatar"
-                                    alt="User avatar"
+                                    alt={t("orders.avatarAlt")}
                                 />
                                 <div className="order-user-icon-box">
                                     <img
@@ -119,7 +121,7 @@ export default function OrdersPage() {
                             </div>
 
                             <span className="order-user-name">{authMember?.memberNick}</span>
-                            <span className="order-user-prof">{authMember?.memberType}</span>
+                            <span className="order-user-prof">{t(`memberType.${authMember.memberType}`, { defaultValue: authMember.memberType })}</span>
                         </Box>
 
                         <Box className="liner" />
@@ -128,13 +130,13 @@ export default function OrdersPage() {
                             <div style={{ display: "flex" }}>
                                 <LocationOnIcon />
                             </div>
-                            <div className="spec-address-txt">{authMember?.memberAddress ? authMember.memberAddress : "No address yet"}</div>
+                            <div className="spec-address-txt">{authMember?.memberAddress ? authMember.memberAddress : t("orders.noAddress")}</div>
                         </Box>
                     </Box>
 
                     <Box className="order-info-box" sx={{ mt: "15px" }}>
                         <p className="pay-note">
-                            Online payment is not connected yet. Pressing Pay only moves the order to On the way.
+                            {t("orders.payNote")}
                         </p>
                     </Box>
                 </Stack>

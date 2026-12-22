@@ -1,0 +1,227 @@
+{
+  "language": {
+    "label": "Til"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "products": "Mahsulotlar",
+    "orders": "Buyurtmalar",
+    "myPage": "Profil",
+    "help": "Yordam",
+    "logIn": "Kirish",
+    "signUp": "Roʻyxatdan oʻtish",
+    "logOut": "Chiqish",
+    "accountMenu": "Hisob menyusi"
+  },
+  "hero": {
+    "title": "Bugun ertalab uzilgan gullar",
+    "subtitle": "Guldastalar, oʻsimliklar va sovgʻalarni eshigingizgacha yetkazamiz.",
+    "shopFlowers": "Gul tanlash"
+  },
+  "basket": {
+    "open": "Savat",
+    "title": "Savat",
+    "empty": "Savatingiz boʻsh",
+    "emptyAll": "Savatni tozalash",
+    "removeItem": "Oʻchirish: {{name}}",
+    "removeOne": "Bittaga kamaytirish",
+    "addOne": "Bittaga koʻpaytirish",
+    "total": "Jami ${{amount}}",
+    "deliveryIncluded": "yetkazib berish ${{amount}} bilan",
+    "freeDelivery": "yetkazib berish bepul",
+    "order": "Buyurtma berish"
+  },
+  "auth": {
+    "signUpTitle": "Roʻyxatdan oʻtish",
+    "signUpSubmit": "Roʻyxatdan oʻtish",
+    "logInTitle": "Kirish",
+    "logInSubmit": "Kirish",
+    "username": "Foydalanuvchi nomi",
+    "phone": "Telefon raqami",
+    "password": "Parol"
+  },
+  "footer": {
+    "description": "Guldastalar, oʻsimliklar va kichik sovgʻalar onlayn doʻkoni.",
+    "shop": "Doʻkon",
+    "findUs": "Manzilimiz",
+    "hours": "Onlayn buyurtma 24 soat"
+  },
+  "collections": {
+    "BOUQUET": "Guldastalar",
+    "FLOWER": "Gullar",
+    "PLANT": "Oʻsimliklar",
+    "GIFT": "Sovgʻalar",
+    "OTHER": "Boshqalar"
+  },
+  "sizes": {
+    "SMALL": "Kichik",
+    "NORMAL": "Oʻrtacha",
+    "LARGE": "Katta",
+    "SET": "Toʻplam"
+  },
+  "product": {
+    "stem_one": "{{count}} ta gul",
+    "stem_other": "{{count}} ta gul"
+  },
+  "home": {
+    "popularTitle": "Eng sevimli guldastalar",
+    "popularEmpty": "Hozircha guldastalar yoʻq. Keyinroq qarab koʻring.",
+    "newTitle": "Yangi kelganlar",
+    "newEmpty": "Hozircha yangi mahsulotlar yoʻq. Keyinroq qarab koʻring.",
+    "deliveryTitle": "${{amount}} dan boshlab yetkazib berish bepul",
+    "deliveryText": "Kichikroq buyurtmalarni ${{amount}} evaziga yetkazamiz.",
+    "deliveryImageAlt": "Oʻralgan guldasta",
+    "topUsersTitle": "Eng faol xaridorlarimiz",
+    "topUsersEmpty": "Hozircha hech kimda ball yoʻq. Birinchi buyurtmangiz sizga bitta ball keltiradi.",
+    "points_one": "{{count}} ball",
+    "points_other": "{{count}} ball",
+    "eventsTitle": "Tadbirlar"
+  },
+  "events": {
+    "author": "Paradise floristlari",
+    "roseFriday": {
+      "title": "Atirgul jumasi",
+      "desc": "Eng katta atirgul guldastalarimiz har juma oʻralgan holda tayyor.",
+      "date": "Har juma",
+      "location": "Onlayn"
+    },
+    "springGarden": {
+      "title": "Bahor bogʻi",
+      "desc": "Lola, moychechak va lolaqizgʻaldoqlar mavsum davomida yangi.",
+      "date": "Martdan maygacha",
+      "location": "Onlayn"
+    },
+    "plantCare": {
+      "title": "Oʻsimlik parvarishi kuni",
+      "desc": "Soʻlgan oʻsimligingizni olib keling, uni qanday koʻchirib oʻtqazishni oʻrgatamiz.",
+      "date": "Har oyning birinchi yakshanbasi",
+      "location": "Doʻkonda"
+    },
+    "workshop": {
+      "title": "Guldasta tuzish darsi",
+      "desc": "Vazadagi kompozitsiyani oʻzingiz yarating va uyga olib keting.",
+      "date": "Har oyning oxirgi shanbasi",
+      "location": "Doʻkonda"
+    }
+  },
+  "products": {
+    "title": "Oʻzingizga gul tanlang",
+    "searchLabel": "Mahsulotlarni qidirish",
+    "searchPlaceholder": "Nomi boʻyicha qidirish",
+    "search": "Qidirish",
+    "sortNew": "Yangi",
+    "sortPrice": "Narx",
+    "sortViews": "Koʻrishlar",
+    "empty": "Bu yerda hozircha hech narsa yoʻq. Boshqa toʻplam yoki soʻrovni sinab koʻring.",
+    "addItemToBasket": "Savatga qoʻshish: {{name}}",
+    "basketIcon": "Savat",
+    "visitShop": "Doʻkonimizga keling",
+    "mapTitle": "Paradise doʻkoni xaritada",
+    "soldBy": "Sotuvchi: {{name}}",
+    "noDescription": "Hozircha tavsif yoʻq.",
+    "addToBasket": "Savatga qoʻshish"
+  },
+  "orders": {
+    "tabsLabel": "Buyurtmalar",
+    "toPay": "Toʻlov kutilmoqda",
+    "onTheWay": "Yoʻlda",
+    "finished": "Yakunlangan",
+    "productPrice": "Mahsulotlar narxi",
+    "deliveryCost": "Yetkazib berish",
+    "total": "Jami",
+    "cancel": "Bekor qilish",
+    "pay": "Toʻlash",
+    "received": "Qabul qildim",
+    "payNote": "Onlayn toʻlov hali ulanmagan. «Toʻlash» tugmasi buyurtmani faqat «Yoʻlda» boʻlimiga oʻtkazadi.",
+    "emptyPaused": "Toʻlovni kutayotgan buyurtmalar yoʻq.",
+    "emptyProcess": "Yoʻldagi buyurtmalar yoʻq.",
+    "emptyFinished": "Hozircha yakunlangan buyurtmalar yoʻq.",
+    "confirmCancel": "Bu buyurtmani bekor qilmoqchimisiz?",
+    "confirmPay": "Bu buyurtmani toʻlamoqchimisiz?",
+    "confirmReceived": "Buyurtmangizni qabul qilib oldingizmi?",
+    "noAddress": "Manzil hali kiritilmagan",
+    "avatarAlt": "Profil rasmi"
+  },
+  "user": {
+    "myDetails": "Mening maʼlumotlarim",
+    "noAddress": "Manzil koʻrsatilmagan",
+    "noDescription": "Hozircha oʻzingiz haqingizda hech narsa yozmagansiz",
+    "uploadImage": "Rasm yuklash",
+    "imageTypes": "JPG yoki PNG",
+    "username": "Foydalanuvchi nomi",
+    "phone": "Telefon",
+    "address": "Manzil",
+    "about": "Oʻzingiz haqingizda",
+    "noPhonePlaceholder": "telefon kiritilmagan",
+    "noAddressPlaceholder": "manzil kiritilmagan",
+    "noDescriptionPlaceholder": "oʻzingiz haqingizda yozing",
+    "save": "Saqlash",
+    "saved": "Saqlandi"
+  },
+  "memberType": {
+    "USER": "Xaridor",
+    "SHOP": "Doʻkon"
+  },
+  "help": {
+    "tabsLabel": "Yordam boʻlimlari",
+    "terms": "Shartlar",
+    "faq": "Savollar",
+    "contact": "Aloqa",
+    "contactUs": "Biz bilan bogʻlaning"
+  },
+  "terms": {
+    "account": "Buyurtma berish uchun hisob ochishingiz kerak.",
+    "payment": "Toʻlovdan oldin buyurtmangizni tekshiring. Toʻlangan buyurtmani saytda bekor qilib boʻlmaydi.",
+    "seasonal": "Gullar mavsumiy, shuning uchun rangi yoki navi suratdagidan biroz farq qilishi mumkin.",
+    "details": "Buyurtmani yetkazib bera olishimiz uchun telefon raqamingiz va manzilingizni doim yangilab turing."
+  },
+  "faq": {
+    "order": {
+      "question": "Qanday buyurtma beraman?",
+      "answer": "Mahsulotlarni savatga qoʻshing, savatni oching va «Buyurtma berish» tugmasini bosing. Buning uchun hisobingizga kirgan boʻlishingiz kerak."
+    },
+    "delivery": {
+      "question": "Yetkazib berish qancha turadi?",
+      "answer": "Yetkazib berish ${{cost}}. Mahsulotlar ${{freeFrom}} va undan koʻp boʻlsa, bepul."
+    },
+    "cancel": {
+      "question": "Buyurtmani qanday bekor qilaman?",
+      "answer": "«Buyurtmalar» sahifasini oching va «Bekor qilish» tugmasini bosing. Buni buyurtma «Toʻlov kutilmoqda» boʻlimida turganida qilish mumkin."
+    },
+    "stems": {
+      "question": "Gullar soni nimani bildiradi?",
+      "answer": "Guldastalar ichidagi gullar soniga qarab sotiladi: 1, 11, 25, 51 yoki 101 ta."
+    },
+    "points": {
+      "question": "Ballarni qanday yigʻaman?",
+      "answer": "Har bir buyurtma uchun toʻlov qilganingizda bitta ball olasiz."
+    },
+    "blocked": {
+      "question": "Hisobim bloklandi, nima qilishim kerak?",
+      "answer": "Doʻkon bilan bogʻlaning, hisobingizni tekshirib beramiz."
+    }
+  },
+  "alerts": {
+    "loggedOut": "Hisobingizdan chiqdingiz",
+    "ok": "OK"
+  },
+  "messages": {
+    "error1": "Nimadir xato ketdi. Qaytadan urinib koʻring.",
+    "error2": "Avval hisobingizga kiring, soʻng qayta urinib koʻring.",
+    "error3": "Barcha maydonlarni toʻldiring.",
+    "error4": "Xabar boʻsh",
+    "error5": "JPG yoki PNG formatidagi rasm yuklang."
+  },
+  "backendErrors": {
+    "somethingWrong": "Nimadir xato ketdi",
+    "noData": "Hech narsa topilmadi",
+    "createFailed": "Yaratib boʻlmadi. Qaytadan urinib koʻring.",
+    "updateFailed": "Yangilab boʻlmadi. Qaytadan urinib koʻring.",
+    "usedNickOrPhone": "Bu foydalanuvchi nomi yoki telefon raqami band.",
+    "tokenError": "Hisobga kirib boʻlmadi. Qaytadan urinib koʻring.",
+    "noMember": "Bunday foydalanuvchi topilmadi.",
+    "blocked": "Hisobingiz bloklangan. Doʻkon bilan bogʻlaning.",
+    "wrongPassword": "Parol notoʻgʻri. Qaytadan urinib koʻring.",
+    "notAuthenticated": "Avval hisobingizga kiring."
+  }
+}

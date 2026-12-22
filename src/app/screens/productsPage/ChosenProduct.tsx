@@ -13,6 +13,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "redux";
 import { createSelector } from "@reduxjs/toolkit";
 import { useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { setChosenProduct, setShop } from "./slice";
 import { retrieveChosenProduct, retrieveShop } from "./selector";
 import { Product } from "../../../lib/types/product";
@@ -49,6 +50,7 @@ export default function ChosenProduct(props: ChosenProductProps ) {
   const { setShop, setChosenProduct } = actionDispatch(useDispatch());
   const { chosenProduct } = useSelector(chosenProductRetriever);
   const { shop } = useSelector(shopRetriever);
+  const { t } = useTranslation();
 
   useEffect(() => {
   const product = new ProductService();
@@ -102,7 +104,7 @@ export default function ChosenProduct(props: ChosenProductProps ) {
             <h1 className="product-name">{chosenProduct.productName}</h1>
             <span className="product-size">{getProductSize(chosenProduct)}</span>
             <span className="shop-name">
-              Sold by {shop?.memberNick ?? "Paradise"}
+              {t("products.soldBy", { name: shop?.memberNick ?? "Paradise" })}
               {shop?.memberPhone ? `, ${shop.memberPhone}` : ""}
             </span>
 
@@ -118,7 +120,7 @@ export default function ChosenProduct(props: ChosenProductProps ) {
             <p className="product-desc">
               {chosenProduct.productDesc
                 ? chosenProduct.productDesc
-                : "No description yet."}
+                : t("products.noDescription")}
             </p>
 
             <div className="product-price">
@@ -137,7 +139,7 @@ export default function ChosenProduct(props: ChosenProductProps ) {
                           });
                           e.stopPropagation();
                         }}
-              >Add to basket</Button>
+              >{t("products.addToBasket")}</Button>
             </div>
           </Box>
         </Stack>

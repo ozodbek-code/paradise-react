@@ -7,6 +7,7 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever"
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import { useHistory } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { CartItem } from "../../../lib/types/search";
 import { Messages, serverApi } from "../../../lib/config";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
@@ -25,6 +26,7 @@ interface BasketProps {
 export default function Basket(props: BasketProps) {
  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
   const {authMember, setOrderBuilder} = useGlobals();
+  const { t } = useTranslation();
   const history = useHistory();
   const itemsPrice: number = cartItems.reduce(
     (a: number, c: CartItem) => a + c.quantity*c.price,
@@ -67,7 +69,7 @@ export default function Basket(props: BasketProps) {
   return (
     <Box className={"hover-line"}>
       <IconButton
-        aria-label="Basket"
+        aria-label={t("basket.open")}
         id="basic-button"
         aria-controls={open ? "basic-menu" : undefined}
         aria-haspopup="true"
@@ -116,11 +118,11 @@ export default function Basket(props: BasketProps) {
         <Stack className={"basket-frame"}>
           <Box className={"all-check-box"}>
             {cartItems.length === 0 ? ( 
-              <div>Your basket is empty</div> 
+              <div>{t("basket.empty")}</div> 
             ) : (
               <Stack flexDirection={"row"}>
-                 <div>Basket</div>
-                 <IconButton size="small" aria-label="Empty basket" onClick={() => onDeleteAll()}>
+                 <div>{t("basket.title")}</div>
+                 <IconButton size="small" aria-label={t("basket.emptyAll")} onClick={() => onDeleteAll()}>
                    <DeleteForeverIcon color={"primary"} />
                  </IconButton>
                  </Stack>
@@ -135,7 +137,7 @@ export default function Basket(props: BasketProps) {
               return (
                  <Box className={"basket-info-box"} key={item._id}>
                 <div className={"cancel-btn"}>
-                  <IconButton size="small" aria-label={`Delete ${item.name}`} onClick={() => onDelete(item)}>
+                  <IconButton size="small" aria-label={t("basket.removeItem", { name: item.name })} onClick={() => onDelete(item)}>
                     <CancelIcon color={"primary"} fontSize="small" />
                   </IconButton>
                 </div>
@@ -147,13 +149,13 @@ export default function Basket(props: BasketProps) {
                     <button 
                      onClick={() => onRemove(item)}
                       className="remove"
-                      aria-label="Remove one">
+                      aria-label={t("basket.removeOne")}>
                       -
                       </button>{" "}
                     <button 
                      onClick={() => onAdd(item)}
                       className="add"
-                      aria-label="Add one">
+                      aria-label={t("basket.addOne")}>
                         +
                         </button>
                   </div>
@@ -168,14 +170,14 @@ export default function Basket(props: BasketProps) {
           {cartItems.length !== 0 ? (<Box className={"basket-order"}>
             <span
                className={"price"}>
-                Total ${totalPrice}
-                <small>{shippingCost ? `includes $${shippingCost} delivery` : "free delivery"}</small>
+                {t("basket.total", { amount: totalPrice })}
+                <small>{shippingCost ? t("basket.deliveryIncluded", { amount: shippingCost }) : t("basket.freeDelivery")}</small>
                </span>
             <Button 
             onClick={proceedOrderHandler} 
             startIcon={<ShoppingCartIcon />} 
             variant={"contained"}>
-              Order
+              {t("basket.order")}
             </Button>
           </Box>
          ) : (

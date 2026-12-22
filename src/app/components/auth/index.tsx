@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Box, Button, Modal, Stack, TextField } from "@mui/material";
 import LoginIcon from "@mui/icons-material/Login";
+import { useTranslation } from "react-i18next";
 import { T } from "../../../lib/types/common";
 import { Messages } from "../../../lib/config";
 import { LoginInput, MemberInput } from "../../../lib/types/member";
@@ -21,6 +22,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
   const [memberPhone, setMemberPhone] = useState<string>("");
   const [memberPassword, setMemberPassword] = useState<string>("");
   const { setAuthMember } = useGlobals();
+  const { t } = useTranslation();
 
   /** HANDLERS **/
 
@@ -93,11 +95,11 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
         <Stack className={"auth-modal"}>
           <img className={"auth-img"} src={"/img/auth.svg"} alt="" />
           <Stack className={"auth-form"}>
-            <h2 id="signup-title">Sign up</h2>
-            <TextField label="Username" autoComplete="username" onChange={handleUsername} />
-            <TextField label="Phone number" type="tel" autoComplete="tel" onChange={handlePhone} />
+            <h2 id="signup-title">{t("auth.signUpTitle")}</h2>
+            <TextField label={t("auth.username")} autoComplete="username" onChange={handleUsername} />
+            <TextField label={t("auth.phone")} type="tel" autoComplete="tel" onChange={handlePhone} />
             <TextField
-              label="Password"
+              label={t("auth.password")}
               type="password"
               autoComplete="new-password"
               onChange={handlePassword}
@@ -109,7 +111,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
               startIcon={<LoginIcon />}
               onClick={handleSignupRequest}
             >
-              Sign up
+              {t("auth.signUpSubmit")}
             </Button>
           </Stack>
         </Stack>
@@ -119,10 +121,10 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
         <Stack className={"auth-modal"}>
           <img className={"auth-img"} src={"/img/auth.svg"} alt="" />
           <Stack className={"auth-form"}>
-            <h2 id="login-title">Log in</h2>
-            <TextField label="Username" autoComplete="username" onChange={handleUsername} />
+            <h2 id="login-title">{t("auth.logInTitle")}</h2>
+            <TextField label={t("auth.username")} autoComplete="username" onChange={handleUsername} />
             <TextField
-              label="Password"
+              label={t("auth.password")}
               type="password"
               autoComplete="current-password"
               onChange={handlePassword}
@@ -134,7 +136,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
               startIcon={<LoginIcon />}
               onClick={handleLoginRequest}
             >
-              Log in
+              {t("auth.logInSubmit")}
             </Button>
           </Stack>
         </Stack>

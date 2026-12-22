@@ -1,0 +1,227 @@
+{
+  "language": {
+    "label": "Language"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "orders": "Orders",
+    "myPage": "My Page",
+    "help": "Help",
+    "logIn": "Log in",
+    "signUp": "Sign up",
+    "logOut": "Log out",
+    "accountMenu": "Account menu"
+  },
+  "hero": {
+    "title": "Fresh flowers, cut this morning",
+    "subtitle": "Bouquets, plants and gifts, delivered to the door.",
+    "shopFlowers": "Shop flowers"
+  },
+  "basket": {
+    "open": "Basket",
+    "title": "Basket",
+    "empty": "Your basket is empty",
+    "emptyAll": "Empty basket",
+    "removeItem": "Delete {{name}}",
+    "removeOne": "Remove one",
+    "addOne": "Add one",
+    "total": "Total ${{amount}}",
+    "deliveryIncluded": "includes ${{amount}} delivery",
+    "freeDelivery": "free delivery",
+    "order": "Order"
+  },
+  "auth": {
+    "signUpTitle": "Sign up",
+    "signUpSubmit": "Sign up",
+    "logInTitle": "Log in",
+    "logInSubmit": "Log in",
+    "username": "Username",
+    "phone": "Phone number",
+    "password": "Password"
+  },
+  "footer": {
+    "description": "An online flower shop for bouquets, plants and small gifts.",
+    "shop": "Shop",
+    "findUs": "Find us",
+    "hours": "Order online 24 hours"
+  },
+  "collections": {
+    "BOUQUET": "Bouquets",
+    "FLOWER": "Flowers",
+    "PLANT": "Plants",
+    "GIFT": "Gifts",
+    "OTHER": "Other"
+  },
+  "sizes": {
+    "SMALL": "Small",
+    "NORMAL": "Normal",
+    "LARGE": "Large",
+    "SET": "Set"
+  },
+  "product": {
+    "stem_one": "{{count}} stem",
+    "stem_other": "{{count}} stems"
+  },
+  "home": {
+    "popularTitle": "Most loved bouquets",
+    "popularEmpty": "No bouquets yet. Check back soon.",
+    "newTitle": "Just arrived",
+    "newEmpty": "No new products yet. Check back soon.",
+    "deliveryTitle": "Free delivery from ${{amount}}",
+    "deliveryText": "Smaller orders are delivered for ${{amount}}.",
+    "deliveryImageAlt": "A wrapped bouquet",
+    "topUsersTitle": "Our best customers",
+    "topUsersEmpty": "Nobody has points yet. Your first order earns one.",
+    "points_one": "{{count}} point",
+    "points_other": "{{count}} points",
+    "eventsTitle": "What's on"
+  },
+  "events": {
+    "author": "Paradise florists",
+    "roseFriday": {
+      "title": "Rose Friday",
+      "desc": "Our biggest rose bouquets, wrapped and ready every Friday.",
+      "date": "Every Friday",
+      "location": "Online"
+    },
+    "springGarden": {
+      "title": "Spring garden",
+      "desc": "Tulips, daisies and poppies, fresh while the season lasts.",
+      "date": "March to May",
+      "location": "Online"
+    },
+    "plantCare": {
+      "title": "Plant care day",
+      "desc": "Bring a tired plant and learn how to repot it.",
+      "date": "First Sunday of the month",
+      "location": "In the shop"
+    },
+    "workshop": {
+      "title": "Arranging workshop",
+      "desc": "Build your own vase arrangement and take it home.",
+      "date": "Last Saturday of the month",
+      "location": "In the shop"
+    }
+  },
+  "products": {
+    "title": "Find your flowers",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Search by name",
+    "search": "Search",
+    "sortNew": "New",
+    "sortPrice": "Price",
+    "sortViews": "Views",
+    "empty": "Nothing here yet. Try another collection or search.",
+    "addItemToBasket": "Add {{name}} to basket",
+    "basketIcon": "Basket",
+    "visitShop": "Visit the shop",
+    "mapTitle": "Paradise shop location",
+    "soldBy": "Sold by {{name}}",
+    "noDescription": "No description yet.",
+    "addToBasket": "Add to basket"
+  },
+  "orders": {
+    "tabsLabel": "Orders",
+    "toPay": "To pay",
+    "onTheWay": "On the way",
+    "finished": "Finished",
+    "productPrice": "Product price",
+    "deliveryCost": "Delivery cost",
+    "total": "Total",
+    "cancel": "Cancel",
+    "pay": "Pay",
+    "received": "I received it",
+    "payNote": "Online payment is not connected yet. Pressing Pay only moves the order to On the way.",
+    "emptyPaused": "No orders waiting for payment.",
+    "emptyProcess": "No orders on the way.",
+    "emptyFinished": "No finished orders yet.",
+    "confirmCancel": "Are you sure you want to delete this order?",
+    "confirmPay": "Are you sure you want to proceed with this order?",
+    "confirmReceived": "Have you received your order?",
+    "noAddress": "No address yet",
+    "avatarAlt": "User avatar"
+  },
+  "user": {
+    "myDetails": "My details",
+    "noAddress": "No address",
+    "noDescription": "Nothing about you yet",
+    "uploadImage": "Upload image",
+    "imageTypes": "JPG or PNG",
+    "username": "Username",
+    "phone": "Phone",
+    "address": "Address",
+    "about": "About you",
+    "noPhonePlaceholder": "no phone",
+    "noAddressPlaceholder": "no address",
+    "noDescriptionPlaceholder": "no description",
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "memberType": {
+    "USER": "Customer",
+    "SHOP": "Shop"
+  },
+  "help": {
+    "tabsLabel": "Help sections",
+    "terms": "Terms",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "contactUs": "Contact us"
+  },
+  "terms": {
+    "account": "You need an account to place an order.",
+    "payment": "Check your order before payment. A paid order can no longer be cancelled on the site.",
+    "seasonal": "Flowers are seasonal, so the exact shade or variety can differ slightly from the photo.",
+    "details": "Please keep your phone number and address up to date so we can deliver to you."
+  },
+  "faq": {
+    "order": {
+      "question": "How do I place an order?",
+      "answer": "Add products to your basket, open it and press Order. You need to be logged in."
+    },
+    "delivery": {
+      "question": "How much is delivery?",
+      "answer": "Delivery costs ${{cost}}. It is free when your products come to ${{freeFrom}} or more."
+    },
+    "cancel": {
+      "question": "How do I cancel an order?",
+      "answer": "Open Orders and press Cancel. You can do this while the order is still in To pay."
+    },
+    "stems": {
+      "question": "What do the stem counts mean?",
+      "answer": "Bouquets are sold by the number of flowers in them: 1, 11, 25, 51 or 101."
+    },
+    "points": {
+      "question": "How do I earn points?",
+      "answer": "You get one point each time you pay for an order."
+    },
+    "blocked": {
+      "question": "I am blocked, what should I do?",
+      "answer": "Contact the shop and we will check your account."
+    }
+  },
+  "alerts": {
+    "loggedOut": "Logged out",
+    "ok": "OK"
+  },
+  "messages": {
+    "error1": "Something went wrong. Try again.",
+    "error2": "Log in first, then try again.",
+    "error3": "Fill in every field.",
+    "error4": "Message is empty",
+    "error5": "Use a JPG or PNG image."
+  },
+  "backendErrors": {
+    "somethingWrong": "Something went wrong",
+    "noData": "No data found",
+    "createFailed": "Could not create it. Try again.",
+    "updateFailed": "Could not update it. Try again.",
+    "usedNickOrPhone": "This username or phone number is already taken.",
+    "tokenError": "Could not log you in. Try again.",
+    "noMember": "No account with that username.",
+    "blocked": "Your account is blocked. Please contact the shop.",
+    "wrongPassword": "Wrong password. Please try again.",
+    "notAuthenticated": "Please log in first."
+  }
+}

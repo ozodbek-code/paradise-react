@@ -132,6 +132,42 @@
   border-color: var(--leaf);
 }
 
+/* Language switcher */
+.lang-switcher {
+  display: inline-flex;
+  border: 2px solid var(--leaf);
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.lang-switcher .lang-option {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--leaf);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.lang-switcher .lang-option:hover {
+  color: var(--peony);
+}
+
+.lang-switcher .lang-option[aria-pressed="true"] {
+  background: var(--leaf);
+  color: #fff;
+}
+
+/* drawn inside, since the rounded group clips anything outside it */
+.lang-switcher .lang-option:focus-visible {
+  outline-offset: -5px;
+}
+
 /* Basket */
 .basket-frame {
   width: min(400px, calc(100vw - 48px));

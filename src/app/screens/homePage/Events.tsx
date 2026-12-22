@@ -2,16 +2,18 @@ import { Box, Stack } from "@mui/material";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { plans } from "../../../lib/data/plans";
+import { useTranslation } from "react-i18next";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 export default function Events() {
+  const { t } = useTranslation();
   return (
     <div className={"events-frame"}>
       <Stack className={"events-main"}>
         <Box className={"events-text"}>
-          <span className={"category-title"}>What's on</span>
+          <span className={"category-title"}>{t("home.eventsTitle")}</span>
         </Box>
 
         <Swiper
@@ -34,9 +36,9 @@ export default function Events() {
             disableOnInteraction: true,
           }}
         >
-          {plans.map((value, number) => {
+          {plans.map((value) => {
             return (
-              <SwiperSlide key={number} className={"events-info-frame"}>
+              <SwiperSlide key={value.id} className={"events-info-frame"}>
                 <div className={"events-img"}>
                   <img src={value.img} className={"events-img"} alt="" />
                 </div>
@@ -44,23 +46,23 @@ export default function Events() {
                   <Box className={"events-bott"}>
                     <Box className={"bott-left"}>
                       <div className={"event-title-speaker"}>
-                        <strong>{value.title}</strong>
+                        <strong>{t(`events.${value.id}.title`)}</strong>
                         <div className={"event-organizator"}>
                           <img src={"/icons/speaker.svg"} alt="" />
-                          <p className={"spec-text-author"}>{value.author}</p>
+                          <p className={"spec-text-author"}>{t("events.author")}</p>
                         </div>
                       </div>
 
-                      <p className={"text-desc"}> {value.desc} </p>
+                      <p className={"text-desc"}> {t(`events.${value.id}.desc`)} </p>
 
                       <div className={"bott-info"}>
                         <div className={"bott-info-main"}>
                           <img src={"/icons/calendar.svg"} alt="" />
-                          {value.date}
+                          {t(`events.${value.id}.date`)}
                         </div>
                         <div className={"bott-info-main"}>
                           <img src={"/icons/location.svg"} alt="" />
-                          {value.location}
+                          {t(`events.${value.id}.location`)}
                         </div>
                       </div>
                     </Box>

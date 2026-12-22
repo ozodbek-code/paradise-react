@@ -4,6 +4,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import { createSelector } from "@reduxjs/toolkit";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { retrievePopularProducts } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { getProductSize } from "../../../lib/product";
@@ -15,13 +16,14 @@ const popularProductsRetriever = createSelector(retrievePopularProducts, (popula
 }));
 
 export default function PopularProducts() {
+  const { t } = useTranslation();
   const { popularProducts } = useSelector(popularProductsRetriever);
 
   return (
     <div className="popular-products-frame">
       <Container>
         <Stack className="main">
-          <Box className="category-title">Most loved bouquets</Box>
+          <Box className="category-title">{t("home.popularTitle")}</Box>
 
           <Stack className="cards-frame">
             {popularProducts.length !== 0 ? (
@@ -45,7 +47,7 @@ export default function PopularProducts() {
                 </Link>
               ))
             ) : (
-              <Box className="no-data">No bouquets yet. Check back soon.</Box>
+              <Box className="no-data">{t("home.popularEmpty")}</Box>
             )}
           </Stack>
         </Stack>

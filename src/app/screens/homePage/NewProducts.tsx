@@ -4,6 +4,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import { createSelector } from "@reduxjs/toolkit";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { retrieveNewProducts } from "./selector";
 import { serverApi } from "../../../lib/config";
 import { getProductSize } from "../../../lib/product";
@@ -15,13 +16,14 @@ const newProductsRetriever = createSelector(retrieveNewProducts, (newProducts) =
 }));
 
 export default function NewProducts() {
+  const { t } = useTranslation();
   const { newProducts } = useSelector(newProductsRetriever);
 
   return (
     <div className="new-products-frame">
       <Container>
         <Stack className="main">
-          <Box className="category-title">Just arrived</Box>
+          <Box className="category-title">{t("home.newTitle")}</Box>
 
           <Stack className="cards-frame">
             {newProducts.length !== 0 ? (
@@ -45,7 +47,7 @@ export default function NewProducts() {
                 </Link>
               ))
             ) : (
-              <Box className="no-data">No new products yet. Check back soon.</Box>
+              <Box className="no-data">{t("home.newEmpty")}</Box>
             )}
           </Stack>
         </Stack>

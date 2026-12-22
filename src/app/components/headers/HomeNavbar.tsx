@@ -1,6 +1,8 @@
 import { Box, Button, Container, IconButton, ListItemIcon, Menu, MenuItem, Stack, } from "@mui/material";
 import { Link, NavLink } from "react-router-dom";
 import Basket from "./Basket";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
@@ -27,6 +29,7 @@ export  default function HomeNavbar(props: HomeNavbarProps) {
        cartItems, onAdd, onRemove, onDelete, onDeleteAll, setSignupOpen, setLoginOpen, handleLogoutClick, anchorEl, handleCloseLogout, handleLogoutRequest
        } = props;
     const {authMember} = useGlobals();
+    const { t } = useTranslation();
 
     /** HANDLERS */
 
@@ -42,18 +45,18 @@ export  default function HomeNavbar(props: HomeNavbarProps) {
           <Stack className="links">
               <Box className={"hover-line"}>
                 <NavLink exact to="/" activeClassName={"underline"}>
-                Home
+                {t("nav.home")}
                 </NavLink>
               </Box>  
               <Box className={"hover-line"}>
                 <NavLink to="/products" activeClassName={"underline"}>
-                Products
+                {t("nav.products")}
                 </NavLink>
               </Box>  
               {authMember ? (
                   <Box className={"hover-line"}>
                 <NavLink to="/orders" activeClassName={"underline"}>
-                Orders
+                {t("nav.orders")}
                 </NavLink>
                   </Box>  
               ) : null}
@@ -61,13 +64,13 @@ export  default function HomeNavbar(props: HomeNavbarProps) {
               {authMember ? (
                   <Box className={"hover-line"}>
                 <NavLink to="/member-page" activeClassName={"underline"}>
-                My Page
+                {t("nav.myPage")}
                 </NavLink>
                   </Box>  
               ) : null}
               <Box className={"hover-line"}>
                <NavLink to="/help" activeClassName={"underline"}>
-               Help
+               {t("nav.help")}
                </NavLink>
               </Box> 
               <Basket 
@@ -77,6 +80,7 @@ export  default function HomeNavbar(props: HomeNavbarProps) {
               onDelete={onDelete}
               onDeleteAll={onDeleteAll}
             />
+              <LanguageSwitcher />
 
               {!authMember ? (
                 <Box>
@@ -85,12 +89,12 @@ export  default function HomeNavbar(props: HomeNavbarProps) {
                      className="login-button"
                      onClick={() => setLoginOpen(true)}
                     >
-                        Log in
+                        {t("nav.logIn")}
                     </Button>
                 </Box>
               ) : (
                 <IconButton
-                  aria-label="Account menu"
+                  aria-label={t("nav.accountMenu")}
                   aria-haspopup="true"
                   onClick={handleLogoutClick}
                   sx={{ p: 0 }}
@@ -146,7 +150,7 @@ export  default function HomeNavbar(props: HomeNavbarProps) {
 		<ListItemIcon>
 			<Logout fontSize="small" color="primary" />
 		</ListItemIcon>
-		Log out
+		{t("nav.logOut")}
 	</MenuItem>
 </Menu>
 
@@ -155,18 +159,18 @@ export  default function HomeNavbar(props: HomeNavbarProps) {
         <Stack className={"header-frame"}>
           <Stack className={"detail"}>
             <Box className={"head-main-txt"}>
-              Fresh flowers, cut this morning
+              {t("hero.title")}
             </Box>
             <Box className={"well-txt"}>
-              Bouquets, plants and gifts, delivered to the door.
+              {t("hero.subtitle")}
             </Box>
             <Box className={"signup"}>
               <Button variant={"contained"} component={Link} to="/products">
-                Shop flowers
+                {t("hero.shopFlowers")}
               </Button>
               {!authMember ? (
                 <Button variant={"outlined"} onClick={() => setSignupOpen(true)}>
-                  Sign up
+                  {t("nav.signUp")}
                 </Button>
               ) : null}
             </Box>

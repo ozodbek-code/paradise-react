@@ -12,6 +12,7 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/figtree';
 import './css/index.css';
 import ContextProvider from './app/context/ContextProvider';
+import './i18n';
 
 const container = document.getElementById('root');
 

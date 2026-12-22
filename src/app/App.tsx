@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Route, Switch, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import HomePage  from './screens/homePage';
 import ProductsPage  from './screens/productsPage';
 import OrdersPage  from './screens/ordersPage';
@@ -20,6 +21,8 @@ import '../css/footer.css'
 
 function App() {
    const location = useLocation();
+   // re-renders the whole page when the language changes
+   const { t } = useTranslation();
    const { setAuthMember } = useGlobals();
    const {cartItems, onAdd, onRemove, onDelete, onDeleteAll} = useBasket();
    const [signupOpen, setSignupOpen] = useState<boolean>(false);
@@ -41,7 +44,7 @@ function App() {
           const member = new MemberService();
         await member.logout();
         
-        await sweetTopSuccessAlert("Logged out", 700);
+        await sweetTopSuccessAlert(t("alerts.loggedOut"), 700);
         setAuthMember(null);
       } catch(err) {
         console.log(err);

@@ -2,12 +2,14 @@ import { Box, Container, Stack } from "@mui/material";
 import { Settings } from "./Settings";
 import { useGlobals } from "../../hooks/useGlobals";
 import { Redirect } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { serverApi } from "../../../lib/config";
 import { MemberType } from "../../../lib/enums/member.enam";
 import "../../../css/userPage.css";
 
 export default function UserPage() {
   const { authMember } = useGlobals();
+  const { t } = useTranslation();
 
   if(!authMember) return <Redirect to="/" />;
   return (
@@ -16,7 +18,7 @@ export default function UserPage() {
         <Stack className={"my-page-frame"}>
           <Stack className={"my-page-left"}>
             <Box display={"flex"} flexDirection={"column"}>
-              <Box className={"menu-name"}>My details</Box>
+              <Box className={"menu-name"}>{t("user.myDetails")}</Box>
               <Box className={"menu-content"}>
                 <Settings />
               </Box>
@@ -50,13 +52,13 @@ export default function UserPage() {
                   </div>
                 </div>
                 <span className={"order-user-name"}>{authMember?.memberNick}</span>
-                <span className={"order-user-prof"}>{authMember?.memberType}</span>
-                <span className={"order-user-prof"}>{authMember?.memberAddress ? authMember.memberAddress : "No address"}</span>
+                <span className={"order-user-prof"}>{t(`memberType.${authMember.memberType}`, { defaultValue: authMember.memberType })}</span>
+                <span className={"order-user-prof"}>{authMember?.memberAddress ? authMember.memberAddress : t("user.noAddress")}</span>
               </Box>
               <p className={"user-desc"}>{
               authMember?.memberDesc 
               ? authMember.memberDesc 
-              : "Nothing about you yet"}
+              : t("user.noDescription")}
               </p>
               </Box>
           </Stack>

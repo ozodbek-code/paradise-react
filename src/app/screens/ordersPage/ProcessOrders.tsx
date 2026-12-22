@@ -6,6 +6,7 @@ import moment from "moment";
 import { createSelector } from "@reduxjs/toolkit";
 import { retrieveProcessOrders } from "./selector";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
 import { Messages, serverApi } from "../../../lib/config";
@@ -28,6 +29,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
   const { setValue } = props;
   const { authMember, setOrderBuilder } = useGlobals();
   const { processOrders } = useSelector(processOrdersRetriever);
+  const { t } = useTranslation();
 
   /** Handlers */
    const finishOrderHandler = async (e: T) => {
@@ -40,7 +42,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
             };
 
             const confirmation = window.confirm(
-                "Have you received your order?"
+                t("orders.confirmReceived")
             );
             if (confirmation) {
                 const order = new OrderService();
@@ -92,16 +94,16 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
 
                             <Box className={"total-price-box"}>
                                 <Box className={"box-total"}>
-                                    <p>Product price</p>
+                                    <p>{t("orders.productPrice")}</p>
                                     <p>${order.orderTotal - order.orderDelivery}</p>
                                     <img src={"/icons/plus.svg"} alt="+" style={{ marginLeft: "20px" }} />
-                                    <p>Delivery cost</p>
+                                    <p>{t("orders.deliveryCost")}</p>
                                     <p>${order.orderDelivery}</p>
                                     <img
                                         src={"/icons/pause.svg"} alt="="
                                         style={{ marginLeft: "20px" }}
                                     />
-                                    <p>Total</p>
+                                    <p>{t("orders.total")}</p>
                                     <p>${order.orderTotal}</p>
                                 </Box>
                                 <p className={"data-compl"}>
@@ -112,7 +114,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                                 variant="contained"
                                 className={"verify-button"}
                                 onClick={finishOrderHandler}>
-                                    I received it
+                                    {t("orders.received")}
                                 </Button>
                             </Box>
                         </Box>
@@ -120,7 +122,7 @@ export default function ProcessOrders(props: ProcessOrdersProps) {
                 })}
 
                 {(!processOrders || processOrders.length === 0) && (
-                    <Box className="no-data">No orders on the way.</Box>
+                    <Box className="no-data">{t("orders.emptyProcess")}</Box>
                 )}
             </Stack>
         </TabPanel>

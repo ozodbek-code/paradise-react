@@ -3,6 +3,7 @@ import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import Button from "@mui/material/Button";
 import { useGlobals } from "../../hooks/useGlobals";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { MemberUpdateInput } from "../../../lib/types/member";
 import { T } from "../../../lib/types/common";
 import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
@@ -11,6 +12,7 @@ import MemberService from "../../services/MemberService";
 
 export function Settings() {
   const { authMember, setAuthMember } = useGlobals();
+  const { t } = useTranslation();
   const [memberImage, setMemberImage] = useState<string>(
     authMember?.memberImage 
     ? `${serverApi}/${authMember.memberImage}` 
@@ -64,7 +66,7 @@ export function Settings() {
       const result = await member.updateMember(memberUpdateInput);
       setAuthMember(result);
       
-      await sweetTopSmallSuccessAlert("Saved", 700);
+      await sweetTopSmallSuccessAlert(t("user.saved"), 700);
     } catch (err) {
       console.log(err);
       sweetErrorHandling(err).then();
@@ -93,10 +95,10 @@ export function Settings() {
       <Box className={"member-media-frame"}>
         <img src={memberImage} className={"mb-image"} alt="" />
         <div className={"media-change-box"}>
-          <span>Upload image</span>
-          <p>JPG or PNG</p>
+          <span>{t("user.uploadImage")}</span>
+          <p>{t("user.imageTypes")}</p>
           <div className={"up-del-box"}>
-            <Button component="label" aria-label="Upload image" onChange={handleImageViewer}>
+            <Button component="label" aria-label={t("user.uploadImage")} onChange={handleImageViewer}>
               <CloudUploadIcon />
               <input type="file" hidden />
             </Button>
@@ -105,7 +107,7 @@ export function Settings() {
       </Box>
       <Box className={"input-frame"}>
         <div className={"long-input"}>
-          <label className={"spec-label"}>Username</label>
+          <label className={"spec-label"}>{t("user.username")}</label>
           <input
             className={"spec-input mb-nick"}
             type="text"
@@ -118,22 +120,22 @@ export function Settings() {
       </Box>
       <Box className={"input-frame"}>
         <div className={"short-input"}>
-          <label className={"spec-label"}>Phone</label>
+          <label className={"spec-label"}>{t("user.phone")}</label>
           <input
             className={"spec-input mb-phone"}
             type="text"
-            placeholder={authMember?.memberPhone ?? "no phone"}
+            placeholder={authMember?.memberPhone || t("user.noPhonePlaceholder")}
             value={memberUpdateInput.memberPhone}
             name="memberPhone"
             onChange={memberPhoneHandler}
           />
         </div>
         <div className={"short-input"}>
-          <label className={"spec-label"}>Address</label>
+          <label className={"spec-label"}>{t("user.address")}</label>
           <input
             className={"spec-input  mb-address"}
             type="text"
-            placeholder={authMember?.memberAddress ? authMember.memberAddress : "no address"}
+            placeholder={authMember?.memberAddress ? authMember.memberAddress : t("user.noAddressPlaceholder")}
             value={memberUpdateInput.memberAddress}
             name="memberAddress"
             onChange={memberAddressHandler}
@@ -142,10 +144,10 @@ export function Settings() {
       </Box>
       <Box className={"input-frame"}>
         <div className={"long-input"}>
-          <label className={"spec-label"}>About you</label>
+          <label className={"spec-label"}>{t("user.about")}</label>
           <textarea
             className={"spec-textarea mb-description"}
-            placeholder={authMember?.memberDesc ? authMember.memberDesc : "no description"}
+            placeholder={authMember?.memberDesc ? authMember.memberDesc : t("user.noDescriptionPlaceholder")}
             value={memberUpdateInput.memberDesc}
             name="memberDesc"
             onChange={memberDescriptionHandler}
@@ -154,7 +156,7 @@ export function Settings() {
       </Box>
       <Box className={"save-box"}>
         <Button variant={"contained"} onClick={handleSubmitButton}>
-          Save
+          {t("user.save")}
         </Button>
       </Box>
     </Box>

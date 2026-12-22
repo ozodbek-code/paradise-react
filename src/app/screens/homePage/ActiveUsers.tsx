@@ -2,6 +2,7 @@ import { Box, Container, Stack } from "@mui/material";
 import { createSelector } from "@reduxjs/toolkit";
 import { retrieveTopUsers } from "./selector";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { serverApi } from "../../../lib/config";
 import { Member } from "../../../lib/types/member";
 
@@ -12,12 +13,13 @@ const topUsersRetriever = createSelector(retrieveTopUsers, (topUsers) => ({
 
 export default function ActiveUsers() {
   const { topUsers } = useSelector(topUsersRetriever);
+  const { t } = useTranslation();
 
   return (
     <div className="active-users-frame">
       <Container>
         <Stack className="main">
-          <Box className="category-title">Our best customers</Box>
+          <Box className="category-title">{t("home.topUsersTitle")}</Box>
 
           <Stack className="cards-frame">
             {topUsers.length !== 0 ? (
@@ -33,14 +35,13 @@ export default function ActiveUsers() {
                   />
                   <span className="member-nickname">{member.memberNick}</span>
                   <span className="member-points">
-                    {member.memberPoints}{" "}
-                    {member.memberPoints === 1 ? "point" : "points"}
+                    {t("home.points", { count: member.memberPoints })}
                   </span>
                 </Stack>
               ))
             ) : (
               <Box className="no-data">
-                Nobody has points yet. Your first order earns one.
+                {t("home.topUsersEmpty")}
               </Box>
             )}
           </Stack>

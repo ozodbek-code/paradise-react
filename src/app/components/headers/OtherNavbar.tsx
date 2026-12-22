@@ -1,6 +1,8 @@
 import { Box, Button, Container, IconButton, ListItemIcon, Menu, MenuItem, Stack } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
@@ -25,6 +27,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
        cartItems, onAdd, onRemove, onDelete, onDeleteAll, setSignupOpen, setLoginOpen, handleLogoutClick, anchorEl, handleCloseLogout, handleLogoutRequest
        } = props;
     const { authMember } = useGlobals();
+    const { t } = useTranslation();
     return  (
      <div className="other-navbar">
       <Container className="navbar-container" >
@@ -36,17 +39,17 @@ export default function OtherNavbar(props: OtherNavbarProps) {
           </Box>
           <Stack className="links">
               <Box className={"hover-line"}>
-                <NavLink to="/">Home</NavLink>
+                <NavLink to="/">{t("nav.home")}</NavLink>
               </Box>  
               <Box className={"hover-line"}>
                 <NavLink to="/products" activeClassName={"underline"}>
-                Products
+                {t("nav.products")}
                 </NavLink>
               </Box>  
               {authMember ? (
                   <Box className={"hover-line"}>
                 <NavLink to="/orders" activeClassName={"underline"}>
-                Orders
+                {t("nav.orders")}
                 </NavLink>
                   </Box>  
               ) : null}
@@ -54,13 +57,13 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               {authMember ? (
                   <Box className={"hover-line"}>
                 <NavLink to="/member-page" activeClassName={"underline"}>
-                My Page
+                {t("nav.myPage")}
                 </NavLink>
                   </Box>  
               ) : null}
               <Box className={"hover-line"}>
                <NavLink to="/help" activeClassName={"underline"}>
-               Help
+               {t("nav.help")}
                </NavLink>
               </Box> 
               <Basket
@@ -70,6 +73,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                onDelete={onDelete}
                onDeleteAll={onDeleteAll}
                 />
+              <LanguageSwitcher />
 
               {!authMember ? (
                 <Box>
@@ -78,15 +82,15 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                         className="login-button"
                         onClick={() => setLoginOpen(true)}
                     >
-                         Log in
+                         {t("nav.logIn")}
                     </Button>
                     <Button onClick={() => setSignupOpen(true)}>
-                         Sign up
+                         {t("nav.signUp")}
                     </Button>
                 </Box>
               ) : (
                 <IconButton
-                  aria-label="Account menu"
+                  aria-label={t("nav.accountMenu")}
                   aria-haspopup="true"
                   onClick={handleLogoutClick}
                   sx={{ p: 0 }}
@@ -142,7 +146,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
 		<ListItemIcon>
 			<Logout fontSize="small" color="primary" />
 		</ListItemIcon>
-		Log out
+		{t("nav.logOut")}
 	</MenuItem>
 </Menu>
           </Stack>

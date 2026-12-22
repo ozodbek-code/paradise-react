@@ -1,11 +1,13 @@
 import React from "react";
 import { Box, Container, Stack } from "@mui/material";
 import { useHistory } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { collections } from "../../../lib/product";
 
 /** Collections shown right under the header */
 export default function Statistics() {
   const history = useHistory();
+  const { t } = useTranslation();
 
   return (
     <div className="static-frame">
@@ -18,7 +20,7 @@ export default function Statistics() {
               onClick={() => history.push(`/products?collection=${ele.value}`)}
             >
               <img src={ele.img} alt="" />
-              <Box className="static-text">{ele.label}</Box>
+              <Box className="static-text">{t(ele.labelKey)}</Box>
             </button>
           ))}
         </Stack>

@@ -16,6 +16,7 @@ import ProductService from "../../services/ProductService";
 import { ProductCollection } from "../../../lib/enums/product.enam";
 import { serverApi } from "../../../lib/config";
 import { Link, useHistory, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { collections, getProductSize } from "../../../lib/product";
 import { shopInfo } from "../../../lib/data/shop";
 import { CartItem } from "../../../lib/types/search";
@@ -52,6 +53,7 @@ export default function Products(props:ProductsProps ) {
   
   const [searchText, setSearchText] = useState<string>("");
   const history = useHistory();
+  const { t } = useTranslation();
 
   useEffect(() => {
     const product = new ProductService();
@@ -106,14 +108,14 @@ const chooseProductHandler = (id: string) => {
         <Stack flexDirection={"column"} alignItems={"center"}>
           <Stack className={"avatar-big-box"}>
             <Stack className={"top-title"}>
-              <Box className={"category-title"}>Find your flowers</Box>
+              <Box className={"category-title"}>{t("products.title")}</Box>
               <Stack className={"single-search-big-box"}>
                 <input
                   type={"search"}
                   className={"single-search-input"}
                   name={"singleResearch"}
-                  aria-label={"Search products"}
-                  placeholder={"Search by name"}
+                  aria-label={t("products.searchLabel")}
+                  placeholder={t("products.searchPlaceholder")}
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
                   onKeyDown={(e) => {
@@ -126,7 +128,7 @@ const chooseProductHandler = (id: string) => {
                   endIcon={<SearchIcon />}
                   onClick={searchProductHandler}
                 >
-                  Search
+                  {t("products.search")}
                 </Button>
               </Stack>
             </Stack>
@@ -142,7 +144,7 @@ const chooseProductHandler = (id: string) => {
                 className={"order"}
                 onClick={() => searchOrderHandler("createdAt")}
               >
-                New
+                {t("products.sortNew")}
               </Button>
               <Button
                 variant={"contained"}
@@ -152,7 +154,7 @@ const chooseProductHandler = (id: string) => {
                 className={"order"}
                  onClick={() => searchOrderHandler("productPrice")}
               >
-                Price
+                {t("products.sortPrice")}
               </Button>
               <Button
                 variant={"contained"}
@@ -162,7 +164,7 @@ const chooseProductHandler = (id: string) => {
                 className={"order"}
                  onClick={() => searchOrderHandler("productViews")}
               >
-                Views
+                {t("products.sortViews")}
               </Button>
             </Stack>
           </Stack>
@@ -181,7 +183,7 @@ const chooseProductHandler = (id: string) => {
                     }
                     onClick={() => searchCollectionHandler(ele.value)}
                   >
-                    {ele.label}
+                    {t(ele.labelKey)}
                   </Button>
                 ))}
               </Stack>
@@ -203,7 +205,7 @@ const chooseProductHandler = (id: string) => {
                         <div className={"product-sale"}>{getProductSize(product)}</div>
 
                         <Button className={"shop-btn"}
-                        aria-label={`Add ${product.productName} to basket`}
+                        aria-label={t("products.addItemToBasket", { name: product.productName })}
                         onClick={(e) => {
                           onAdd({
                             _id: product._id,
@@ -217,7 +219,7 @@ const chooseProductHandler = (id: string) => {
                         >
                           <img
                             src={"/icons/shopping-cart.svg"}
-                            alt="cart"
+                            alt={t("products.basketIcon")}
                             style={{ display: "flex" }}
                           />
                         </Button>
@@ -244,7 +246,7 @@ const chooseProductHandler = (id: string) => {
                   );
                 })
               ) : (
-                <Box className={"no-data"}>Nothing here yet. Try another collection or search.</Box>
+                <Box className={"no-data"}>{t("products.empty")}</Box>
               )}
             </Stack>
           </Stack>
@@ -272,10 +274,10 @@ const chooseProductHandler = (id: string) => {
       <div className={"address"}>
         <Container>
           <Stack className={"address-area"}>
-            <Box className={"category-title"}>Visit the shop</Box>
+            <Box className={"category-title"}>{t("products.visitShop")}</Box>
             <p>{shopInfo.address}</p>
             <iframe
-              title="Paradise shop location"
+              title={t("products.mapTitle")}
               src={`https://www.google.com/maps?q=${encodeURIComponent(shopInfo.mapQuery)}&output=embed`}
               loading="lazy"
             ></iframe>

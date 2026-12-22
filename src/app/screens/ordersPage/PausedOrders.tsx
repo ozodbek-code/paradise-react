@@ -5,6 +5,7 @@ import TabPanel from "@mui/lab/TabPanel";
 import { createSelector } from "@reduxjs/toolkit";
 import { retrievePausedOrders } from "./selector";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { Order, OrderItem, OrderUpdateInput } from "../../../lib/types/order";
 import { Product } from "../../../lib/types/product";
 import { Messages, serverApi } from "../../../lib/config";
@@ -28,6 +29,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
     const { setValue } = props;
     const { authMember, setOrderBuilder } = useGlobals();
     const { pausedOrders } = useSelector(pausedOrdersRetriever);
+    const { t } = useTranslation();
 
     /** Handlers */
 
@@ -40,7 +42,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
                 orderStatus: OrderStatus.DELETE
             };
 
-            const confirmation = window.confirm("Are you sure you want to delete this order?");
+            const confirmation = window.confirm(t("orders.confirmCancel"));
             if (confirmation) {
                 const order = new OrderService();
                 await order.updateOrder(input);
@@ -65,7 +67,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
             };
 
             const confirmation = window.confirm(
-                "Are you sure you want to proceed with this order?"
+                t("orders.confirmPay")
             );
             if (confirmation) {
                 const order = new OrderService();
@@ -118,17 +120,17 @@ export default function PausedOrders(props: PausedOrdersProps) {
 
                             <Box className={"total-price-box"}>
                                 <Box className={"box-total"}>
-                                    <p>Product price</p>
+                                    <p>{t("orders.productPrice")}</p>
                                     <p>${order.orderTotal - order.orderDelivery}</p>
                                     <img src={"/icons/plus.svg"} alt="+" style={{ marginLeft: "20px" }} />
-                                    <p>Delivery cost</p>
+                                    <p>{t("orders.deliveryCost")}</p>
                                     <p>${order.orderDelivery}</p>
                                     <img
                                         src={"/icons/pause.svg"}
                                         alt="="
                                         style={{ marginLeft: "20px" }}
                                     />
-                                    <p>Total</p>
+                                    <p>{t("orders.total")}</p>
                                     <p>${order.orderTotal}</p>
                                 </Box>
                                 <Button
@@ -138,14 +140,14 @@ export default function PausedOrders(props: PausedOrdersProps) {
                                     className={"cancel-button"}
                                     onClick={deleteOrderHandler}
                                 >
-                                    Cancel
+                                    {t("orders.cancel")}
                                 </Button>
                                 <Button
                                 value={order._id}
                                  variant="contained" 
                                  className={"pay-button"}
                                  onClick={proceedOrderHandler}>
-                                    Pay
+                                    {t("orders.pay")}
                                 </Button>
                             </Box>
                         </Box>
@@ -153,7 +155,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
                 })}
 
                 {(!pausedOrders || pausedOrders.length === 0) && (
-                    <Box className="no-data">No orders waiting for payment.</Box>
+                    <Box className="no-data">{t("orders.emptyPaused")}</Box>
                 )}
             </Stack>
         </TabPanel>
